@@ -4,18 +4,45 @@
   "description": "Creamy, tomato-based Instant Pot tikka masala using seared and pressure-cooked extra-firm tofu cubes. Serve over Cilantro-Lime Basmati Rice.",
   "course": "dinner",
   "cuisine": "indian",
-  "diet": ["vegetarian", "high-protein"],
-  "method": ["instant-pot"],
-  "tags": ["weeknight", "meal-prep", "freezer-friendly"],
-  "pairsWith": ["cilantro-lime-basmati-rice"],
+  "diet": [
+    "vegetarian",
+    "high-protein",
+    "tofu"
+  ],
+  "method": [
+    "instant-pot"
+  ],
+  "tags": [
+    "weeknight",
+    "meal-prep",
+    "freezer-friendly"
+  ],
+  "pairsWith": [
+    "cilantro-lime-basmati-rice"
+  ],
   "favorite": false,
   "yield": "6 Servings",
   "times": [
-    { "label": "Prep Time", "value": "5 min" },
-    { "label": "Sauté Time", "value": "11 min" },
-    { "label": "Pressure Build", "value": "10–15 min" },
-    { "label": "Pressure Cook", "value": "2 min" },
-    { "label": "Total Time", "value": "35 min" }
+    {
+      "label": "Prep Time",
+      "value": "5 min"
+    },
+    {
+      "label": "Sauté Time",
+      "value": "11 min"
+    },
+    {
+      "label": "Pressure Build",
+      "value": "10–15 min"
+    },
+    {
+      "label": "Pressure Cook",
+      "value": "2 min"
+    },
+    {
+      "label": "Total Time",
+      "value": "35 min"
+    }
   ],
   "ingredients": [
     {
@@ -124,12 +151,18 @@
     {
       "name": "Heat & Brown Half Tofu",
       "text": "Set Instant Pot to Sauté (More/High). Heat oil for 3 min. Add half the tofu; gently sauté 5–10 min until very lightly browned.",
-      "ids": ["cooking-oil", "tofu-first-half"]
+      "ids": [
+        "cooking-oil",
+        "tofu-first-half"
+      ]
     },
     {
       "name": "Sauté Aromatics",
       "text": "Add diced onion and garlic to the pot; sauté for 3 min.",
-      "ids": ["yellow-onion", "garlic"],
+      "ids": [
+        "yellow-onion",
+        "garlic"
+      ],
       "emphasis": true
     },
     {
