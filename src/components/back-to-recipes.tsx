@@ -9,7 +9,7 @@ export function BackToRecipes() {
       className={buttonVariants({
         variant: "ghost",
         size: "lg",
-        className: "-ml-2.5 self-start",
+        className: "-ml-2.5 self-start print:hidden",
       })}
     >
       <ArrowLeft data-icon="inline-start" aria-hidden />

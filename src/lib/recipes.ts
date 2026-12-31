@@ -1,7 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { cacheLife, cacheTag } from "next/cache";
+import { readRecipeFiles } from "@/lib/github";
 import { validateRecipe, type Recipe } from "@/lib/recipe-schema";
 import { isRecipeSlug, titleFromSlug } from "@/lib/slug";
+
+export const RECIPES_TAG = "recipes";
 
 const RECIPE_DIR = path.join(process.cwd(), "content", "recipes");
 
@@ -10,29 +14,58 @@ export type LoadedRecipe = { slug: string; file: string; title: string } & (
   | { ok: false; problems: string[] }
 );
 
-// Synchronous reads let Next prerender these pages, and `next dev` rereads the
-// files on every request.
-export function loadRecipes(): LoadedRecipe[] {
-  return recipeFileNames()
-    .map(loadFile)
+export async function loadRecipes(): Promise<LoadedRecipe[]> {
+  // `next dev` without a token rereads the local files on every request.
+  const local =
+    process.env.NODE_ENV === "development" && !process.env.GITHUB_TOKEN;
+  const files = local ? readLocalFiles() : await readCurrentFiles();
+
+  return files
+    .map(({ fileName, text }) => parseRecipeFile(fileName, text))
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 
-export function loadRecipe(slug: string): LoadedRecipe | null {
-  const fileName = `${slug}.json`;
-  return recipeFileNames().includes(fileName) ? loadFile(fileName) : null;
+export async function loadRecipe(slug: string): Promise<LoadedRecipe | null> {
+  const recipes = await loadRecipes();
+  return recipes.find((recipe) => recipe.slug === slug) ?? null;
 }
 
-function recipeFileNames() {
+// Reads from GitHub once a token is set, so saved recipes appear without a new
+// deploy. Caching also lets a page prerendered without the token pick it up.
+async function readCurrentFiles() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(RECIPES_TAG);
+
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) return readLocalFiles();
+
   try {
-    return readdirSync(RECIPE_DIR).filter((name) => name.endsWith(".json"));
+    return await readRecipeFiles(token);
+  } catch (error) {
+    console.error("Showing the deployed recipes instead.", error);
+    return readLocalFiles();
+  }
+}
+
+function readLocalFiles() {
+  let names: string[];
+  try {
+    names = readdirSync(RECIPE_DIR);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
     throw error;
   }
+
+  return names
+    .filter((name) => name.endsWith(".json"))
+    .map((fileName) => ({
+      fileName,
+      text: readFileSync(path.join(RECIPE_DIR, fileName), "utf8"),
+    }));
 }
 
-function loadFile(fileName: string): LoadedRecipe {
+export function parseRecipeFile(fileName: string, text: string): LoadedRecipe {
   const slug = fileName.slice(0, -".json".length);
   const file = `content/recipes/${fileName}`;
   const broken = (problems: string[], title = titleFromSlug(slug)) => ({
@@ -45,7 +78,7 @@ function loadFile(fileName: string): LoadedRecipe {
 
   let data: unknown;
   try {
-    data = JSON.parse(readFileSync(path.join(RECIPE_DIR, fileName), "utf8"));
+    data = JSON.parse(text);
   } catch (error) {
     return broken([
       `The file could not be read as JSON. ${(error as Error).message}`,

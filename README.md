@@ -11,6 +11,46 @@ npm run dev
 
 Then open http://127.0.0.1:4823.
 
+## Pages
+
+- `/` lists the recipes. Filter by course, cuisine, diet, method, tag, or
+  favorite. The filters are kept in the address, so a filtered list can be
+  shared or reloaded.
+- `/recipes/<slug>` follows the printed recipe card: a time strip, then a matrix
+  with ingredients down the side and steps left to right. Narrow screens show
+  each step with its ingredients instead. Printing always uses the matrix.
+
+In the matrix, a step's cell starts at the first ingredient and ends at the last
+one added so far. A step that adds nothing covers every row.
+
+## Adding and editing
+
+`/editor` adds a recipe and `/editor/<slug>` changes one. Both ask for a
+password, and saving commits `content/recipes/<slug>.json` through the GitHub
+contents API. Reading never needs the password.
+
+Saving stays off until both secrets are set. For local work, put them in
+`.env.local`, which git ignores:
+
+| Name | What it is |
+| --- | --- |
+| `ADMIN_PASSWORD` | Any password you choose for the editor. |
+| `GITHUB_TOKEN` | A fine-grained GitHub token for the recipe repository only, with read and write access to Contents. |
+
+These two are optional and say where recipes are saved:
+
+| Name | Default |
+| --- | --- |
+| `GITHUB_REPOSITORY` | `PatrickJRex/recipe-repository-site` |
+| `GITHUB_BRANCH` | `main` |
+
+The repository must already exist on GitHub and hold `content/recipes/`. Once
+`GITHUB_TOKEN` is set, the site reads recipes from that branch, so a saved
+recipe appears without a new deploy. If GitHub can't be reached, it shows the
+files it was deployed with.
+
+A sign-in lasts 30 days. Changing either secret signs everyone out.
+
 ## Recipe files
 
 Each recipe is one file, `content/recipes/<slug>.json`, and follows

@@ -1,15 +1,12 @@
 import { BookOpen, Plus } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { PageHeading } from "@/components/page-heading";
-import { RecipeProblems } from "@/components/recipe-problems";
-import { buttonVariants } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  RecipeBrowser,
+  RecipeBrowserView,
+} from "@/components/recipe-browser";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Empty,
   EmptyContent,
@@ -18,11 +15,12 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
+import type { RecipeSummary } from "@/lib/recipe-filters";
 import { loadRecipes, type LoadedRecipe } from "@/lib/recipes";
 import { isRecipeSlug } from "@/lib/slug";
 
-export default function RecipeListPage() {
-  const recipes = loadRecipes();
+export default async function RecipeListPage() {
+  const recipes = (await loadRecipes()).map(summarize);
 
   return (
     <div className="flex flex-1 flex-col gap-8">
@@ -33,47 +31,40 @@ export default function RecipeListPage() {
       {recipes.length === 0 ? (
         <NoRecipes />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {recipes.map((entry) => (
-            <li key={entry.file}>
-              <RecipeCard entry={entry} />
-            </li>
-          ))}
-        </ul>
+        <Suspense
+          fallback={<RecipeBrowserView recipes={recipes} query="" />}
+        >
+          <RecipeBrowser recipes={recipes} />
+        </Suspense>
       )}
     </div>
   );
 }
 
-function RecipeCard({ entry }: { entry: LoadedRecipe }) {
-  return (
-    <Card className="h-full">
-      <CardHeader>
-        <CardTitle>
-          <h2 className="text-lg font-semibold">
-            {isRecipeSlug(entry.slug) ? (
-              <Link
-                href={`/recipes/${entry.slug}`}
-                className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
-              >
-                {entry.title}
-              </Link>
-            ) : (
-              entry.title
-            )}
-          </h2>
-        </CardTitle>
-        {entry.ok && (
-          <CardDescription>{entry.recipe.description}</CardDescription>
-        )}
-      </CardHeader>
-      {!entry.ok && (
-        <CardContent>
-          <RecipeProblems file={entry.file} problems={entry.problems} />
-        </CardContent>
-      )}
-    </Card>
-  );
+function summarize(entry: LoadedRecipe): RecipeSummary {
+  const { slug, file, title } = entry;
+  const href = isRecipeSlug(slug) ? `/recipes/${slug}` : null;
+  if (!entry.ok) {
+    return { slug, file, title, href, ok: false, problems: entry.problems };
+  }
+
+  const { description, course, cuisine, diet, method, tags, favorite, times } =
+    entry.recipe;
+  return {
+    slug,
+    file,
+    title,
+    href,
+    ok: true,
+    description,
+    course,
+    cuisine,
+    diet,
+    method,
+    tags,
+    favorite,
+    totalTime: times.find(({ label }) => /total/i.test(label))?.value,
+  };
 }
 
 function NoRecipes() {

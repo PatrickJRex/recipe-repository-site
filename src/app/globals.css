@@ -32,6 +32,12 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-sheet: #fff;
+  --color-sheet-ink: #1f232b;
+  --color-sheet-muted: #4f5663;
+  --color-sheet-accent: #1b4a91;
+  --color-sheet-line: #b9c2d0;
+  --color-sheet-highlight: #fcefc3;
 }
 
 :root {
@@ -65,5 +71,26 @@
   }
   html {
     @apply font-sans;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.4in;
+  }
+
+  /* Shrinks every rem-based size so a typical recipe fits on one page. */
+  html {
+    font-size: 12px;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  /* Keeps the header bar and highlighted step when backgrounds are off. */
+  .recipe-sheet {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
