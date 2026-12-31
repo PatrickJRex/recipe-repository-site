@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Fraunces, Geist } from "next/font/google";
+import { SiteHeader } from "@/components/site-header";
+import "./globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Recipe Box",
+    template: "%s · Recipe Box",
+  },
+  description: "Our favorite recipes, written down so we can cook them again.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
+        <SiteHeader />
+        <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
+          {children}
+        </main>
+        <footer className="border-t">
+          <p className="mx-auto w-full max-w-5xl px-4 py-6 text-sm text-muted-foreground sm:px-6">
+            Recipe Box · Our home kitchen recipes.
+          </p>
+        </footer>
+      </body>
+    </html>
+  );
+}
