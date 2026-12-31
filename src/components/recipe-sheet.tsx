@@ -12,7 +12,11 @@ export function RecipeSheet({ recipe }: { recipe: Recipe }) {
   const facts = [{ label: "Yield", value: recipe.yield }, ...recipe.times];
 
   return (
-    <article className="recipe-sheet flex flex-col gap-4 rounded-xl bg-sheet p-4 text-sheet-ink ring-1 ring-foreground/10 sm:p-8 print:gap-2 print:rounded-none print:p-0 print:ring-0">
+    <article
+      // Tells the service worker this is a real recipe, worth keeping offline.
+      data-offline-copy
+      className="recipe-sheet flex flex-col gap-4 rounded-xl bg-sheet p-4 text-sheet-ink ring-1 ring-foreground/10 sm:p-8 print:gap-2 print:rounded-none print:p-0 print:ring-0"
+    >
       <header>
         <h1 className="text-2xl font-extrabold tracking-tight text-balance text-sheet-accent uppercase sm:text-3xl">
           {recipe.title}
