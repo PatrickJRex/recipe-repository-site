@@ -1,0 +1,58 @@
+{
+  "title": "Flitch",
+  "slug": "flitch",
+  "description": "Old fashioned Irish potato candy",
+  "course": "dessert",
+  "cuisine": "irish",
+  "diet": [],
+  "method": [
+    "baking"
+  ],
+  "tags": [
+    "desserts",
+    "skook",
+    "holidays"
+  ],
+  "pairsWith": [
+    "apple-pie-boilo"
+  ],
+  "favorite": false,
+  "yield": "24-36 services",
+  "times": [
+    {
+      "label": "Total Time",
+      "value": "1 hour"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "potato",
+      "quantity": "1",
+      "item": "Potato"
+    },
+    {
+      "id": "4x-confectioner-s-sugar",
+      "quantity": "1 pound",
+      "item": "4x Confectioner's Sugar"
+    },
+    {
+      "id": "vanilla-extract",
+      "quantity": "To taste",
+      "item": "Vanilla Extract"
+    },
+    {
+      "id": "peanut-butter",
+      "quantity": "1 cup",
+      "item": "Peanut Butter"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Potato",
+      "text": "Boil and peel potato. In a dish, mash potato smooth with a fork.",
+      "ids": [
+        "potato"
+      ]
+    }
+  ]
+}
