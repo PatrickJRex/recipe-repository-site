@@ -59,7 +59,7 @@
   "instructions": [
     {
       "name": "Boil and simmer",
-      "text": "Add all ingredients except rum to a large pot and bring to a boil.\n\nSimmer for minimum 1 hour",
+      "text": "Add all ingredients except rum to a large pot and bring to a boil. Reduce to a simmer and keep it at that for minimum 1 hour.",
       "ids": [
         "apple-cider",
         "apple-juice",
