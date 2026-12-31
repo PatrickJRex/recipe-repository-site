@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist } from "next/font/google";
+import { Suspense } from "react";
+import { OfflineSupport } from "@/components/offline-support";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -37,6 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Recipe Box · Our home kitchen recipes.
           </p>
         </footer>
+        <Suspense>
+          <OfflineSupport />
+        </Suspense>
       </body>
     </html>
   );

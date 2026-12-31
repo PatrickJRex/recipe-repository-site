@@ -23,6 +23,19 @@ Then open http://127.0.0.1:4823.
 In the matrix, a step's cell starts at the first ingredient and ends at the last
 one added so far. A step that adds nothing covers every row.
 
+## Offline
+
+A recipe you've opened once with a connection stays readable on that device
+without one, as does the recipe list. A recipe you haven't opened shows a page
+saying so. Adding and editing need a connection.
+
+The service worker in `public/sw.js` asks the network first, so saved copies are
+only shown when the site can't be reached. It keeps a page only if the page is
+marked with `data-offline-copy`, which keeps not-found and error pages out.
+
+Browsers allow this only over HTTPS or on `localhost` and `127.0.0.1`. To try
+it, use `npm run build && npm start`, open a recipe, stop the server, and reload.
+
 ## Adding and editing
 
 `/editor` adds a recipe and `/editor/<slug>` changes one. Both ask for a

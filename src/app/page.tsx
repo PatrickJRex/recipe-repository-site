@@ -23,7 +23,7 @@ export default async function RecipeListPage() {
   const recipes = (await loadRecipes()).map(summarize);
 
   return (
-    <div className="flex flex-1 flex-col gap-8">
+    <div data-offline-copy className="flex flex-1 flex-col gap-8">
       <PageHeading
         title="Recipes"
         description="The dishes we like enough to make again, all in one place."
