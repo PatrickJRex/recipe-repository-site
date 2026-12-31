@@ -45,7 +45,8 @@ Never commit either one.
   ```
 
 - **On the published site:** add them under
-  [Apps > App Secrets](https://cursor.com/dashboard/apps/security/secrets).
+  [Apps > App Secrets](https://cursor.com/dashboard/apps/security/secrets),
+  then publish the site again so it picks them up.
 
 ### Get the GitHub token
 
