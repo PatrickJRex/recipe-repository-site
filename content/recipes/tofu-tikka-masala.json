@@ -1,0 +1,167 @@
+{
+  "title": "Tofu Tikka Masala",
+  "slug": "tofu-tikka-masala",
+  "description": "Creamy, tomato-based Instant Pot tikka masala using seared and pressure-cooked extra-firm tofu cubes. Serve over Cilantro-Lime Basmati Rice.",
+  "course": "dinner",
+  "cuisine": "indian",
+  "diet": ["vegetarian", "high-protein"],
+  "method": ["instant-pot"],
+  "tags": ["weeknight", "meal-prep", "freezer-friendly"],
+  "pairsWith": ["cilantro-lime-basmati-rice"],
+  "favorite": false,
+  "yield": "6 Servings",
+  "times": [
+    { "label": "Prep Time", "value": "5 min" },
+    { "label": "Sauté Time", "value": "11 min" },
+    { "label": "Pressure Build", "value": "10–15 min" },
+    { "label": "Pressure Cook", "value": "2 min" },
+    { "label": "Total Time", "value": "35 min" }
+  ],
+  "ingredients": [
+    {
+      "id": "cooking-oil",
+      "quantity": "¼ cup",
+      "item": "refined coconut oil or extra-virgin olive oil"
+    },
+    {
+      "id": "tofu-first-half",
+      "quantity": "½ of 2 (14–16 oz) pkgs",
+      "item": "extra-firm tofu",
+      "preparation": "drained, cut into ½-inch cubes"
+    },
+    {
+      "id": "yellow-onion",
+      "quantity": "1 medium",
+      "item": "yellow onion",
+      "preparation": "diced"
+    },
+    {
+      "id": "garlic",
+      "quantity": "3 cloves",
+      "item": "garlic",
+      "preparation": "minced or pressed"
+    },
+    {
+      "id": "coconut-milk",
+      "quantity": "1 (13.5 oz) can",
+      "item": "unsweetened light coconut milk"
+    },
+    {
+      "id": "crushed-tomatoes",
+      "quantity": "1 cup",
+      "item": "no-salt-added canned crushed tomatoes"
+    },
+    {
+      "id": "garam-masala-first",
+      "quantity": "1 tbsp",
+      "item": "garam masala",
+      "preparation": "half of 2 tbsp total"
+    },
+    {
+      "id": "seasoned-salt-first",
+      "quantity": "1 tsp",
+      "item": "seasoned salt",
+      "preparation": "a third of 3 tsp total"
+    },
+    {
+      "id": "cumin-first",
+      "quantity": "1 tsp",
+      "item": "ground cumin",
+      "preparation": "half of 2 tsp total"
+    },
+    {
+      "id": "turmeric-first",
+      "quantity": "¼ tsp",
+      "item": "ground turmeric",
+      "preparation": "half of ½ tsp total"
+    },
+    {
+      "id": "cilantro-and-bay-leaf",
+      "quantity": "½ cup",
+      "item": "loosely packed chopped fresh cilantro + 1 bay leaf"
+    },
+    {
+      "id": "tofu-remaining",
+      "quantity": "Remaining ½",
+      "item": "cubed extra-firm tofu"
+    },
+    {
+      "id": "greek-yogurt",
+      "quantity": "½ cup",
+      "item": "plain 2% Greek yogurt"
+    },
+    {
+      "id": "tomato-sauce",
+      "quantity": "1 (8 oz) can",
+      "item": "no-salt-added tomato sauce",
+      "preparation": "not pasta sauce"
+    },
+    {
+      "id": "sweetener",
+      "quantity": "1 tbsp",
+      "item": "monk fruit sweetener or pure maple syrup"
+    },
+    {
+      "id": "garam-masala-and-salt-remaining",
+      "quantity": "1 tbsp",
+      "item": "garam masala + 2 tsp seasoned salt",
+      "preparation": "remaining"
+    },
+    {
+      "id": "cumin-and-turmeric-remaining",
+      "quantity": "1 tsp",
+      "item": "ground cumin + ¼ tsp ground turmeric",
+      "preparation": "remaining"
+    },
+    {
+      "id": "cayenne",
+      "quantity": "½ tsp",
+      "item": "cayenne pepper",
+      "optional": true
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Heat & Brown Half Tofu",
+      "text": "Set Instant Pot to Sauté (More/High). Heat oil for 3 min. Add half the tofu; gently sauté 5–10 min until very lightly browned.",
+      "ids": ["cooking-oil", "tofu-first-half"]
+    },
+    {
+      "name": "Sauté Aromatics",
+      "text": "Add diced onion and garlic to the pot; sauté for 3 min.",
+      "ids": ["yellow-onion", "garlic"],
+      "emphasis": true
+    },
+    {
+      "name": "Deglaze & Pressure Cook",
+      "text": "Stir in coconut milk, crushed tomatoes, first measure of spices, and cilantro (if using), scraping bottom to deglaze any browned bits. Top with bay leaf.\n\nLock lid, set valve to Sealing, press Keep Warm/Cancel, then Manual / Pressure Cook (High) for 2 min. Quick release pressure and discard bay leaf.",
+      "ids": [
+        "coconut-milk",
+        "crushed-tomatoes",
+        "garam-masala-first",
+        "seasoned-salt-first",
+        "cumin-first",
+        "turmeric-first",
+        "cilantro-and-bay-leaf"
+      ]
+    },
+    {
+      "name": "Finish & Thicken",
+      "text": "Stir in remaining tofu, Greek yogurt, tomato sauce, sweetener, remaining spices, and cayenne (if using) until well combined.\n\nLet rest 5 min to thicken slightly.",
+      "ids": [
+        "tofu-remaining",
+        "greek-yogurt",
+        "tomato-sauce",
+        "sweetener",
+        "garam-masala-and-salt-remaining",
+        "cumin-and-turmeric-remaining",
+        "cayenne"
+      ]
+    },
+    {
+      "name": "Serve",
+      "text": "Top with additional fresh cilantro, if desired.",
+      "ids": []
+    }
+  ]
+}

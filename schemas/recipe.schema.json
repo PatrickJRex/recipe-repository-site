@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recipe",
+  "description": "One recipe file in content/recipes, named <slug>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "slug",
+    "description",
+    "course",
+    "cuisine",
+    "diet",
+    "method",
+    "tags",
+    "pairsWith",
+    "favorite",
+    "yield",
+    "times",
+    "ingredients",
+    "instructions"
+  ],
+  "properties": {
+    "title": { "$ref": "#/$defs/text" },
+    "slug": { "$ref": "#/$defs/slug" },
+    "description": { "$ref": "#/$defs/text" },
+    "course": { "$ref": "#/$defs/text" },
+    "cuisine": { "$ref": "#/$defs/text" },
+    "diet": { "$ref": "#/$defs/labels" },
+    "method": { "$ref": "#/$defs/labels" },
+    "tags": { "$ref": "#/$defs/labels" },
+    "pairsWith": {
+      "description": "Slugs of recipes to serve alongside. A slug may name a recipe that has no file yet.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/slug" }
+    },
+    "favorite": { "type": "boolean" },
+    "yield": { "$ref": "#/$defs/text" },
+    "times": {
+      "description": "Labeled times, in the order they are shown.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "$ref": "#/$defs/text" },
+          "value": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "ingredients": {
+      "description": "Listed in preparation-matrix row order.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "quantity", "item"],
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "quantity": { "$ref": "#/$defs/text" },
+          "item": { "$ref": "#/$defs/text" },
+          "preparation": { "$ref": "#/$defs/text" },
+          "optional": { "type": "boolean" }
+        }
+      }
+    },
+    "instructions": {
+      "description": "Steps in cooking order.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "text", "ids"],
+        "properties": {
+          "name": { "$ref": "#/$defs/text" },
+          "text": { "$ref": "#/$defs/text" },
+          "ids": {
+            "description": "Ids of the ingredients this step adds. Empty for a step such as Serve that adds none.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/slug" }
+          },
+          "emphasis": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    }
+  }
+}
