@@ -1,0 +1,85 @@
+{
+  "title": "Apple Pie Boilo",
+  "slug": "apple-pie-boilo",
+  "description": "A Skook favorite for the holidays",
+  "course": "drink",
+  "cuisine": "skook",
+  "diet": [],
+  "method": [],
+  "tags": [
+    "holiday",
+    "booze"
+  ],
+  "pairsWith": [],
+  "favorite": false,
+  "yield": "24-36 servings",
+  "times": [
+    {
+      "label": "Total Time",
+      "value": "2 hours"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "apple-cider",
+      "quantity": "Half Gallon",
+      "item": "Apple Cider"
+    },
+    {
+      "id": "apple-juice",
+      "quantity": "Half Gallon",
+      "item": "Apple Juice"
+    },
+    {
+      "id": "apple-pie-spice",
+      "quantity": "1 tsp",
+      "item": "Apple Pie Spice"
+    },
+    {
+      "id": "cinnamon-sticks",
+      "quantity": "4",
+      "item": "Cinnamon Sticks"
+    },
+    {
+      "id": "star-anise",
+      "quantity": "1",
+      "item": "Star Anise"
+    },
+    {
+      "id": "black-peppercorns",
+      "quantity": "Handful",
+      "item": "Black Peppercorns"
+    },
+    {
+      "id": "spiced-rum",
+      "quantity": "1 Bottle",
+      "item": "Spiced Rum"
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Boil and simmer",
+      "text": "Add all ingredients except rum to a large pot and bring to a boil.\n\nSimmer for minimum 1 hour",
+      "ids": [
+        "apple-cider",
+        "apple-juice",
+        "apple-pie-spice",
+        "cinnamon-sticks",
+        "star-anise",
+        "black-peppercorns"
+      ]
+    },
+    {
+      "name": "Cool",
+      "text": "Let mixture cool fully",
+      "ids": []
+    },
+    {
+      "name": "Add Alcohol",
+      "text": "Add Rum",
+      "ids": [
+        "spiced-rum"
+      ]
+    }
+  ]
+}
