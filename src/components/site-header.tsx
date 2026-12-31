@@ -22,7 +22,9 @@ export function SiteHeader() {
           </Link>
           <Link href="/editor" className={buttonVariants({ size: "lg" })}>
             <Plus data-icon="inline-start" aria-hidden />
-            Add<span className="max-sm:sr-only"> recipe</span>
+            <span>
+              Add<span className="max-sm:sr-only"> recipe</span>
+            </span>
           </Link>
         </nav>
       </div>
