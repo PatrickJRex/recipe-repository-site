@@ -16,6 +16,14 @@ export type Instruction = {
   emphasis?: boolean;
 };
 
+export type RecipePhoto = {
+  url: string;
+  alt: string;
+  photographer: string;
+  photographerUrl: string;
+  photoUrl: string;
+};
+
 export type Recipe = {
   title: string;
   slug: string;
@@ -27,6 +35,7 @@ export type Recipe = {
   tags: string[];
   pairsWith: string[];
   favorite: boolean;
+  photo?: RecipePhoto;
   yield: string;
   times: { label: string; value: string }[];
   ingredients: Ingredient[];

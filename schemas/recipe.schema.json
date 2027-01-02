@@ -36,6 +36,34 @@
       "items": { "$ref": "#/$defs/slug" }
     },
     "favorite": { "type": "boolean" },
+    "photo": {
+      "description": "Optional Unsplash photo shown on the recipe page.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "alt",
+        "photographer",
+        "photographerUrl",
+        "photoUrl"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://(?:images|plus)\\.unsplash\\.com/"
+        },
+        "alt": { "$ref": "#/$defs/text" },
+        "photographer": { "$ref": "#/$defs/text" },
+        "photographerUrl": {
+          "type": "string",
+          "pattern": "^https://unsplash\\.com/"
+        },
+        "photoUrl": {
+          "type": "string",
+          "pattern": "^https://unsplash\\.com/"
+        }
+      }
+    },
     "yield": { "$ref": "#/$defs/text" },
     "times": {
       "description": "Labeled times, in the order they are shown.",

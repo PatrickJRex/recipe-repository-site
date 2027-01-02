@@ -1,6 +1,7 @@
 import { Camera } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { PhotoCredit } from "@/components/photo-credit";
 import { RecipeActions } from "@/components/recipe-actions";
 import { RecipeIngredients } from "@/components/recipe-ingredients";
 import type { Recipe } from "@/lib/recipe-schema";
@@ -45,6 +46,7 @@ export function RecipeSheet({ recipe }: { recipe: Recipe }) {
               alt={photo.alt}
               fill
               priority
+              unoptimized={Boolean(photo.unsplash)}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
@@ -53,7 +55,14 @@ export function RecipeSheet({ recipe }: { recipe: Recipe }) {
               <p className="font-recipe text-lg text-rex-muted">No photo yet</p>
             </div>
           )}
-          {photo && (
+          {photo?.unsplash && (
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-10 pb-3">
+              <div className="[&_a]:text-white [&_p]:text-white/90">
+                <PhotoCredit photo={photo.unsplash} />
+              </div>
+            </div>
+          )}
+          {photo && !photo.unsplash && (
             <div className="absolute right-4 bottom-4 flex size-8 items-center justify-center rounded-full bg-[#f0e3e3] print:hidden">
               <Camera className="size-3.5 text-rex-ink" aria-hidden />
             </div>

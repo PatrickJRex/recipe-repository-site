@@ -4,6 +4,15 @@ export function refusal(status: number, error: string, problems?: string[]) {
   return Response.json({ error, problems }, { status });
 }
 
+/** Refuses a request sent by another site. */
+export function refuseCrossSite(request: Request) {
+  const site = request.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin" && site !== "none") {
+    return refusal(403, "Requests from other sites aren’t allowed.");
+  }
+  return null;
+}
+
 /**
  * Reads the JSON body of a state-changing request, refusing one sent by another
  * site. Requiring a JSON content type also stops plain cross-site form posts
@@ -12,10 +21,8 @@ export function refusal(status: number, error: string, problems?: string[]) {
 export async function readSameSiteJson(
   request: Request,
 ): Promise<{ body: Record<string, unknown> } | { refused: Response }> {
-  const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin" && site !== "none") {
-    return { refused: refusal(403, "Requests from other sites aren’t allowed.") };
-  }
+  const crossSite = refuseCrossSite(request);
+  if (crossSite) return { refused: crossSite };
   if (!request.headers.get("content-type")?.startsWith("application/json")) {
     return { refused: refusal(415, "The request must be JSON.") };
   }

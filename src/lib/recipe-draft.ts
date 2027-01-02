@@ -1,4 +1,4 @@
-import type { Recipe } from "@/lib/recipe-schema";
+import type { Recipe, RecipePhoto } from "@/lib/recipe-schema";
 import { isRecipeSlug } from "@/lib/slug";
 
 export type TimeDraft = { key: string; label: string; value: string };
@@ -34,6 +34,7 @@ export type RecipeDraft = {
   tags: string;
   pairsWith: string;
   favorite: boolean;
+  photo: RecipePhoto | null;
   yield: string;
   times: TimeDraft[];
   ingredients: IngredientDraft[];
@@ -68,6 +69,7 @@ export function emptyDraft(): RecipeDraft {
     tags: "",
     pairsWith: "",
     favorite: false,
+    photo: null,
     yield: "",
     // Fixed keys, so the server and browser render the same first rows.
     times: [blankTime("time-1", "Total Time")],
@@ -83,6 +85,7 @@ export function draftFromRecipe(recipe: Recipe): RecipeDraft {
     method: recipe.method.join(", "),
     tags: recipe.tags.join(", "),
     pairsWith: recipe.pairsWith.join(", "),
+    photo: recipe.photo ?? null,
     times: recipe.times.map((time, index) => ({
       ...time,
       key: `time-${index + 1}`,
@@ -127,6 +130,7 @@ export function recipeFromDraft(draft: RecipeDraft): Recipe {
     tags: labels(draft.tags),
     pairsWith: labels(draft.pairsWith),
     favorite: draft.favorite,
+    ...(draft.photo ? { photo: draft.photo } : {}),
     yield: draft.yield.trim(),
     times: draft.times.map(({ label, value }) => ({
       label: label.trim(),
