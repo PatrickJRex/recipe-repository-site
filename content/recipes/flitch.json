@@ -48,11 +48,38 @@
   ],
   "instructions": [
     {
-      "name": "Potato",
+      "name": "Handle Taters",
       "text": "Boil and peel potato. In a dish, mash potato smooth with a fork.",
       "ids": [
         "potato"
       ]
+    },
+    {
+      "name": "Mix",
+      "text": "Begin mixing in confectioners sugar. Continue adding sugar and mixing until the mixture is the consistency of dough. If desired, add a few drops of vanilla.",
+      "ids": [
+        "4x-confectioner-s-sugar"
+      ]
+    },
+    {
+      "name": "Roll it out",
+      "text": "Sprinkle a little 4X sugar on a cutting board, put the dough between two sheets of wax paper, and roll the mixture to a 1/4 inch thickness",
+      "ids": [
+        "4x-confectioner-s-sugar"
+      ]
+    },
+    {
+      "name": "Spread 'em!",
+      "text": "Spread peanut butter atop the rolled mixture.",
+      "ids": [
+        "peanut-butter"
+      ]
+    },
+    {
+      "name": "Roll it up!",
+      "text": "Roll up the sheet, loosening it from the board with a knife as you roll. Cut into slices and serve.",
+      "ids": [],
+      "emphasis": true
     }
   ]
 }
