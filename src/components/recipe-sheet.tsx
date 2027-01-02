@@ -47,7 +47,6 @@ export function RecipeSheet({ recipe }: { recipe: Recipe }) {
               alt={photo.alt}
               fill
               priority
-              unoptimized={Boolean(photo.unsplash)}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
@@ -56,14 +55,14 @@ export function RecipeSheet({ recipe }: { recipe: Recipe }) {
               <p className="font-recipe text-lg text-rex-muted">No photo yet</p>
             </div>
           )}
-          {photo?.unsplash && (
+          {photo?.credit?.photographer && (
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-10 pb-3">
               <div className="[&_a]:text-white [&_p]:text-white/90">
-                <PhotoCredit photo={photo.unsplash} />
+                <PhotoCredit photo={photo.credit} />
               </div>
             </div>
           )}
-          {photo && !photo.unsplash && (
+          {photo && !photo.credit && (
             <div className="absolute right-4 bottom-4 flex size-8 items-center justify-center rounded-full bg-[#f0e3e3] print:hidden">
               <Icon
                 icon="fa-solid fa-camera"

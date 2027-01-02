@@ -8,13 +8,13 @@ export const RECIPE_PHOTOS: Record<string, string> = {
 export function recipeHero(recipe: Recipe): {
   src: string;
   alt: string;
-  unsplash?: RecipePhoto;
+  credit?: RecipePhoto;
 } | null {
   if (recipe.photo) {
     return {
       src: recipe.photo.url,
       alt: recipe.photo.alt,
-      unsplash: recipe.photo,
+      credit: recipe.photo,
     };
   }
   const src = RECIPE_PHOTOS[recipe.slug];

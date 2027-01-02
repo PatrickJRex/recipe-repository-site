@@ -13,7 +13,7 @@ import {
 } from "@/components/form-parts";
 import { IngredientRows } from "@/components/ingredient-rows";
 import { StepRows } from "@/components/step-rows";
-import { UnsplashPhotoPicker } from "@/components/unsplash-photo-picker";
+import { RecipePhotoPicker } from "@/components/recipe-photo-picker";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -189,9 +189,9 @@ export function RecipeForm({
 
       <Section
         title="Photo"
-        description="Search Unsplash and choose a photo for the recipe page."
+        description="Search Pixabay, or upload a photo for the recipe page."
       >
-        <UnsplashPhotoPicker
+        <RecipePhotoPicker
           photo={draft.photo}
           suggestion={draft.title}
           onChange={(photo) => set("photo", photo)}

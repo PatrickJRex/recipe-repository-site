@@ -1,12 +1,14 @@
 import type { RecipePhoto } from "@/lib/recipe-schema";
-import { unsplashReferral, UNSPLASH_HOME } from "@/lib/unsplash";
+import { PIXABAY_HOME } from "@/lib/pixabay";
 
 export function PhotoCredit({ photo }: { photo: RecipePhoto }) {
+  if (!photo.photographer || !photo.photographerUrl) return null;
+
   return (
     <p className="text-sm text-muted-foreground">
       Photo by{" "}
       <a
-        href={unsplashReferral(photo.photographerUrl)}
+        href={photo.photographerUrl}
         target="_blank"
         rel="noreferrer"
         className="underline underline-offset-4"
@@ -15,12 +17,12 @@ export function PhotoCredit({ photo }: { photo: RecipePhoto }) {
       </a>{" "}
       on{" "}
       <a
-        href={unsplashReferral(UNSPLASH_HOME)}
+        href={photo.photoUrl || PIXABAY_HOME}
         target="_blank"
         rel="noreferrer"
         className="underline underline-offset-4"
       >
-        Unsplash
+        Pixabay
       </a>
     </p>
   );

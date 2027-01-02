@@ -19,9 +19,9 @@ export type Instruction = {
 export type RecipePhoto = {
   url: string;
   alt: string;
-  photographer: string;
-  photographerUrl: string;
-  photoUrl: string;
+  photographer?: string;
+  photographerUrl?: string;
+  photoUrl?: string;
 };
 
 export type Recipe = {
