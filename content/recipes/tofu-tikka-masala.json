@@ -21,6 +21,13 @@
     "cilantro-lime-basmati-rice"
   ],
   "favorite": false,
+  "photo": {
+    "url": "/recipe-photos/pixabay-2570173.jpg",
+    "alt": "Tofu Tikka Masala",
+    "photographer": "frankzhang0711",
+    "photographerUrl": "https://pixabay.com/users/frankzhang0711-2530515/",
+    "photoUrl": "https://pixabay.com/photos/mapo-tofu-tofu-bean-paste-sichuan-2570173/"
+  },
   "yield": "6 Servings",
   "times": [
     {
