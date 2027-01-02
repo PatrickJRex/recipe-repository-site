@@ -37,30 +37,29 @@
     },
     "favorite": { "type": "boolean" },
     "photo": {
-      "description": "Optional Unsplash photo shown on the recipe page.",
+      "description": "Optional photo shown on the recipe page. Pixabay photos include a photographer credit.",
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "url",
-        "alt",
-        "photographer",
-        "photographerUrl",
-        "photoUrl"
-      ],
+      "required": ["url", "alt"],
+      "dependentRequired": {
+        "photographer": ["photographerUrl", "photoUrl"],
+        "photographerUrl": ["photographer", "photoUrl"],
+        "photoUrl": ["photographer", "photographerUrl"]
+      },
       "properties": {
         "url": {
           "type": "string",
-          "pattern": "^https://(?:images|plus)\\.unsplash\\.com/"
+          "pattern": "^/recipe-photos/(?:pixabay-[0-9]+|upload-[a-z0-9]+)\\.(?:jpg|jpeg|png|webp)$"
         },
         "alt": { "$ref": "#/$defs/text" },
         "photographer": { "$ref": "#/$defs/text" },
         "photographerUrl": {
           "type": "string",
-          "pattern": "^https://unsplash\\.com/"
+          "pattern": "^https://(?:www\\.)?pixabay\\.com/"
         },
         "photoUrl": {
           "type": "string",
-          "pattern": "^https://unsplash\\.com/"
+          "pattern": "^https://(?:www\\.)?pixabay\\.com/"
         }
       }
     },

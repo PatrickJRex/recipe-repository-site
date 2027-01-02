@@ -44,6 +44,19 @@ export async function readRecipeFile(token: string, fileName: string) {
   };
 }
 
+/** Returns null when GitHub has no such file, or can't see the repository. */
+export async function readRepoFile(token: string, path: string) {
+  const response = await send(token, `${path}?ref=${ref()}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw await failure(response);
+
+  const file: { content: string; sha: string } = await response.json();
+  return {
+    bytes: Buffer.from(file.content, "base64"),
+    sha: file.sha,
+  };
+}
+
 /** Creates the file, or updates the version identified by `sha`. */
 export async function writeRecipeFile(
   token: string,
@@ -54,12 +67,29 @@ export async function writeRecipeFile(
     message,
   }: { fileName: string; text: string; sha?: string; message: string },
 ) {
-  const path = `content/recipes/${fileName}`;
+  return writeRepoFile(token, {
+    path: `content/recipes/${fileName}`,
+    bytes: Buffer.from(text),
+    sha,
+    message,
+  });
+}
+
+/** Creates the file, or updates the version identified by `sha`. */
+export async function writeRepoFile(
+  token: string,
+  {
+    path,
+    bytes,
+    sha,
+    message,
+  }: { path: string; bytes: Buffer; sha?: string; message: string },
+) {
   const response = await send(token, path, {
     method: "PUT",
     body: JSON.stringify({
       message,
-      content: Buffer.from(text).toString("base64"),
+      content: bytes.toString("base64"),
       branch,
       sha,
     }),
