@@ -14,14 +14,10 @@ Then open http://127.0.0.1:4823.
 ## Pages
 
 - `/` lists the recipes. Filter by course, cuisine, diet, method, tag, or
-  favorite. The filters are kept in the address, so a filtered list can be
-  shared or reloaded.
-- `/recipes/<slug>` follows the printed recipe card: a time strip, then a matrix
-  with ingredients down the side and steps left to right. Narrow screens show
-  each step with its ingredients instead. Printing always uses the matrix.
-
-In the matrix, a step's cell starts at the first ingredient and ends at the last
-one added so far. A step that adds nothing covers every row.
+  favorite, or search by title and description. The filters are kept in the
+  address, so a filtered list can be shared or reloaded.
+- `/recipes/<slug>` shows the dish photo and title, then a time strip, then
+  ingredients and preparation. The share button copies the recipe link.
 
 ## Offline
 

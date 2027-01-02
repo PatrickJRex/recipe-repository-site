@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist } from "next/font/google";
+import { Ancizar_Serif, Fraunces, Geist, Outfit } from "next/font/google";
 import { Suspense } from "react";
 import { OfflineSupport } from "@/components/offline-support";
 import { SiteHeader } from "@/components/site-header";
@@ -15,6 +15,16 @@ const fraunces = Fraunces({
   subsets: ["latin"],
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit-family",
+  subsets: ["latin"],
+});
+
+const ancizarSerif = Ancizar_Serif({
+  variable: "--font-ancizar-serif",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Recipe Box",
@@ -27,10 +37,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${fraunces.variable} ${outfit.variable} ${ancizarSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col print:block print:min-h-0">
-        <SiteHeader />
+        <Suspense fallback={<div className="h-16 bg-white print:hidden" />}>
+          <SiteHeader />
+        </Suspense>
         <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12 print:block print:max-w-none print:p-0">
           {children}
         </main>

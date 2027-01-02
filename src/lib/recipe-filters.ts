@@ -64,7 +64,8 @@ export function filterRecipes(
 ) {
   const chosen = FACETS.filter((facet) => query.get(facet.key));
   const favoritesOnly = query.get("favorite") === "1";
-  if (chosen.length === 0 && !favoritesOnly) return recipes;
+  const needle = query.get("q")?.trim().toLowerCase() ?? "";
+  if (chosen.length === 0 && !favoritesOnly && !needle) return recipes;
 
   return recipes.filter(
     (recipe) =>
@@ -72,6 +73,9 @@ export function filterRecipes(
       (!favoritesOnly || recipe.favorite) &&
       chosen.every((facet) =>
         facet.values(recipe).includes(query.get(facet.key)!),
-      ),
+      ) &&
+      (!needle ||
+        recipe.title.toLowerCase().includes(needle) ||
+        recipe.description.toLowerCase().includes(needle)),
   );
 }

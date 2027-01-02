@@ -41,8 +41,11 @@ export function RecipeBrowserView({
   const matches = filterRecipes(recipes, params);
   const valid = recipes.filter((recipe) => recipe.ok);
   const favoritesOnly = params.get("favorite") === "1";
+  const searching = Boolean(params.get("q")?.trim());
   const filtering =
-    favoritesOnly || FACETS.some((facet) => params.get(facet.key));
+    favoritesOnly ||
+    searching ||
+    FACETS.some((facet) => params.get(facet.key));
 
   // Next.js keeps useSearchParams in step with the history API, so filtering
   // needs no server round trip and survives reload and the back button.
