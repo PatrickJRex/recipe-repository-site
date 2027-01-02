@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RecipeFavoriteButton } from "@/components/favorite-heart";
 import { Icon } from "@/components/icon";
 import { PhotoCredit } from "@/components/photo-credit";
 import { RecipeActions } from "@/components/recipe-actions";
@@ -88,6 +89,7 @@ export function RecipeSheet({ recipe }: { recipe: Recipe }) {
           </div>
         </dl>
         <div className="ml-auto flex items-center gap-4 print:hidden">
+          <RecipeFavoriteButton slug={recipe.slug} />
           <RecipeActions />
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useFavoriteSlugs } from "@/components/favorite-heart";
 import { Icon } from "@/components/icon";
 import { RecipeSummaryCard } from "@/components/recipe-summary-card";
 import { Button } from "@/components/ui/button";
@@ -38,8 +39,12 @@ export function RecipeBrowserView({
   query: string;
 }) {
   const params = new URLSearchParams(query);
-  const matches = filterRecipes(recipes, params);
-  const valid = recipes.filter((recipe) => recipe.ok);
+  const favorites = new Set(useFavoriteSlugs());
+  const listed = recipes.map((recipe) =>
+    recipe.ok ? { ...recipe, favorite: favorites.has(recipe.slug) } : recipe,
+  );
+  const matches = filterRecipes(listed, params);
+  const valid = listed.filter((recipe) => recipe.ok);
   const favoritesOnly = params.get("favorite") === "1";
   const searching = Boolean(params.get("q")?.trim());
   const filtering =
