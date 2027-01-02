@@ -1,6 +1,6 @@
-import { WifiOff } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Empty,
@@ -21,7 +21,7 @@ export default function OfflinePage() {
     <Empty data-offline-copy>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <WifiOff aria-hidden />
+          <Icon icon="fa-solid fa-link-slash" aria-hidden />
         </EmptyMedia>
         <EmptyTitle className="text-lg">
           <h1>This page isn’t available offline</h1>

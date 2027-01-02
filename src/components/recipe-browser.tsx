@@ -1,7 +1,7 @@
 "use client";
 
-import { Heart, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { Icon } from "@/components/icon";
 import { RecipeSummaryCard } from "@/components/recipe-summary-card";
 import { Button } from "@/components/ui/button";
 import {
@@ -101,9 +101,13 @@ export function RecipeBrowserView({
           onPressedChange={(pressed) =>
             setFilter("favorite", pressed ? "1" : "")
           }
-          className="h-10 bg-card aria-pressed:border-primary aria-pressed:text-primary aria-pressed:[&_svg]:fill-primary"
+          className="h-10 bg-card aria-pressed:border-primary aria-pressed:text-primary"
         >
-          <Heart data-icon="inline-start" aria-hidden />
+          <Icon
+            icon={favoritesOnly ? "fa-solid fa-heart" : "fa-regular fa-heart"}
+            data-icon="inline-start"
+            aria-hidden
+          />
           Favorites
         </Toggle>
       </div>
@@ -154,7 +158,7 @@ function NoMatches({
     <Empty className="border bg-card py-16">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <SearchX aria-hidden />
+          <Icon icon="fa-solid fa-magnifying-glass-minus" aria-hidden />
         </EmptyMedia>
         <EmptyTitle className="text-lg">
           {noFavorites ? "No favorites yet" : "No recipes match these filters"}

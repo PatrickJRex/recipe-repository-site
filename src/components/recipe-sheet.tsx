@@ -1,6 +1,6 @@
-import { Camera } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { PhotoCredit } from "@/components/photo-credit";
 import { RecipeActions } from "@/components/recipe-actions";
 import { RecipeIngredients } from "@/components/recipe-ingredients";
@@ -64,7 +64,11 @@ export function RecipeSheet({ recipe }: { recipe: Recipe }) {
           )}
           {photo && !photo.unsplash && (
             <div className="absolute right-4 bottom-4 flex size-8 items-center justify-center rounded-full bg-[#f0e3e3] print:hidden">
-              <Camera className="size-3.5 text-rex-ink" aria-hidden />
+              <Icon
+                icon="fa-solid fa-camera"
+                className="size-3.5 text-rex-ink"
+                aria-hidden
+              />
             </div>
           )}
         </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { Lock, TriangleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
+import { Icon } from "@/components/icon";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -33,7 +33,7 @@ export function PasswordForm() {
       <CardContent>
         <form onSubmit={unlock} className="flex flex-col gap-4">
           <div className="flex items-center gap-2 font-medium">
-            <Lock className="size-4 text-primary" aria-hidden />
+            <Icon icon="fa-solid fa-lock" className="size-4 text-primary" aria-hidden />
             Adding and editing needs the password.
           </div>
           <div className="flex flex-col gap-2">
@@ -51,7 +51,7 @@ export function PasswordForm() {
           </div>
           {error && (
             <Alert variant="destructive">
-              <TriangleAlert aria-hidden />
+              <Icon icon="fa-solid fa-triangle-exclamation" aria-hidden />
               <AlertDescription>{error}</AlertDescription>
             </Alert>
           )}

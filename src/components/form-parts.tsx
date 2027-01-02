@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useId, type ReactNode } from "react";
+import { Icon } from "@/components/icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -77,7 +77,7 @@ export function RowActions({
             disabled={index === 0}
             onClick={() => onMove(-1)}
           >
-            <ArrowUp aria-hidden />
+            <Icon icon="fa-solid fa-arrow-up" aria-hidden />
           </Button>
           <Button
             type="button"
@@ -87,7 +87,7 @@ export function RowActions({
             disabled={index === count - 1}
             onClick={() => onMove(1)}
           >
-            <ArrowDown aria-hidden />
+            <Icon icon="fa-solid fa-arrow-down" aria-hidden />
           </Button>
         </>
       )}
@@ -99,7 +99,7 @@ export function RowActions({
         disabled={count === 1}
         onClick={onRemove}
       >
-        <Trash2 aria-hidden />
+        <Icon icon="fa-solid fa-trash" aria-hidden />
       </Button>
     </div>
   );
@@ -120,7 +120,7 @@ export function AddRow({
       className="h-10 self-start"
       onClick={onClick}
     >
-      <Plus data-icon="inline-start" aria-hidden />
+      <Icon icon="fa-solid fa-plus" data-icon="inline-start" aria-hidden />
       {children}
     </Button>
   );

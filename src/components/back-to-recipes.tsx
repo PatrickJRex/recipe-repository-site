@@ -1,5 +1,5 @@
-import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { buttonVariants } from "@/components/ui/button";
 
 export function BackToRecipes() {
@@ -12,7 +12,7 @@ export function BackToRecipes() {
         className: "-ml-2.5 self-start print:hidden",
       })}
     >
-      <ArrowLeft data-icon="inline-start" aria-hidden />
+      <Icon icon="fa-solid fa-arrow-left" data-icon="inline-start" aria-hidden />
       All recipes
     </Link>
   );

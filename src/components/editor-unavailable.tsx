@@ -1,4 +1,4 @@
-import { PencilLine, TriangleAlert } from "lucide-react";
+import { Icon } from "@/components/icon";
 import {
   Empty,
   EmptyDescription,
@@ -12,7 +12,7 @@ export function EditorUnavailable() {
     <Empty className="border bg-card py-16">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <PencilLine aria-hidden />
+          <Icon icon="fa-solid fa-pen-to-square" aria-hidden />
         </EmptyMedia>
         <EmptyTitle className="text-lg">Saving isn’t set up yet</EmptyTitle>
         <EmptyDescription>
@@ -30,7 +30,7 @@ export function EditorLoadFailed({ reason }: { reason: string }) {
     <Empty className="border bg-card py-16" role="alert">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <TriangleAlert aria-hidden />
+          <Icon icon="fa-solid fa-triangle-exclamation" aria-hidden />
         </EmptyMedia>
         <EmptyTitle className="text-lg">
           This recipe couldn’t be opened

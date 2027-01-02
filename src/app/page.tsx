@@ -1,5 +1,5 @@
-import { BookOpen, Plus } from "lucide-react";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { Suspense } from "react";
 import { PageHeading } from "@/components/page-heading";
 import {
@@ -72,7 +72,7 @@ function NoRecipes() {
     <Empty className="border bg-card py-16">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <BookOpen aria-hidden />
+          <Icon icon="fa-solid fa-book-open" aria-hidden />
         </EmptyMedia>
         <EmptyTitle className="text-lg">No recipes yet</EmptyTitle>
         <EmptyDescription>
@@ -81,7 +81,7 @@ function NoRecipes() {
       </EmptyHeader>
       <EmptyContent>
         <Link href="/editor" className={buttonVariants({ size: "lg" })}>
-          <Plus data-icon="inline-start" aria-hidden />
+          <Icon icon="fa-solid fa-plus" data-icon="inline-start" aria-hidden />
           Add a recipe
         </Link>
       </EmptyContent>

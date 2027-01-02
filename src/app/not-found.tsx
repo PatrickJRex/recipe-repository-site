@@ -1,5 +1,5 @@
-import { SearchX } from "lucide-react";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Empty,
@@ -15,7 +15,7 @@ export default function NotFound() {
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <SearchX aria-hidden />
+          <Icon icon="fa-solid fa-magnifying-glass" aria-hidden />
         </EmptyMedia>
         <EmptyTitle className="text-lg">
           <h1>Page not found</h1>

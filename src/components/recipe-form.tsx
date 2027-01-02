@@ -1,7 +1,7 @@
 "use client";
 
-import { Heart, TriangleAlert, WifiOff } from "lucide-react";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import {
   AddRow,
@@ -176,9 +176,13 @@ export function RecipeForm({
           variant="outline"
           pressed={draft.favorite}
           onPressedChange={(pressed) => set("favorite", pressed)}
-          className={`h-10 self-start ${PRESSABLE} aria-pressed:[&_svg]:fill-primary`}
+          className={`h-10 self-start ${PRESSABLE}`}
         >
-          <Heart data-icon="inline-start" aria-hidden />
+          <Icon
+            icon={draft.favorite ? "fa-solid fa-heart" : "fa-regular fa-heart"}
+            data-icon="inline-start"
+            aria-hidden
+          />
           Favorite
         </Toggle>
       </Section>
@@ -340,7 +344,7 @@ export function RecipeForm({
 
       {!online && (
         <Alert>
-          <WifiOff aria-hidden />
+          <Icon icon="fa-solid fa-link-slash" aria-hidden />
           <AlertTitle>You’re offline</AlertTitle>
           <AlertDescription>
             Saving needs a connection. Keep this page open and save when you’re
@@ -376,7 +380,7 @@ type TextKey = {
 function SaveFailure({ failure }: { failure: Failure }) {
   return (
     <Alert variant="destructive">
-      <TriangleAlert aria-hidden />
+      <Icon icon="fa-solid fa-triangle-exclamation" aria-hidden />
       <AlertTitle>The recipe wasn’t saved</AlertTitle>
       <AlertDescription>
         <p>{failure.error}</p>

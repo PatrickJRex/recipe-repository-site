@@ -3,6 +3,7 @@ import { Ancizar_Serif, Fraunces, Geist, Outfit } from "next/font/google";
 import { Suspense } from "react";
 import { OfflineSupport } from "@/components/offline-support";
 import { SiteHeader } from "@/components/site-header";
+import "@/lib/fontawesome";
 import "./globals.css";
 
 const geistSans = Geist({

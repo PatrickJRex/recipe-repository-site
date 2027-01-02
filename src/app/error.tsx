@@ -1,7 +1,7 @@
 "use client";
 
-import { TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
+import { Icon } from "@/components/icon";
 import { Button } from "@/components/ui/button";
 import {
   Empty,
@@ -27,7 +27,7 @@ export default function ErrorPage({
     <Empty role="alert">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <TriangleAlert aria-hidden />
+          <Icon icon="fa-solid fa-triangle-exclamation" aria-hidden />
         </EmptyMedia>
         <EmptyTitle className="text-lg">
           <h1>Something went wrong</h1>

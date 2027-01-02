@@ -1,7 +1,7 @@
 "use client";
 
-import { Printer, Share } from "lucide-react";
 import { useState } from "react";
+import { Icon } from "@/components/icon";
 
 export function RecipeActions() {
   const [copied, setCopied] = useState(false);
@@ -22,7 +22,7 @@ export function RecipeActions() {
           className="text-white"
           onClick={() => void copyLink()}
         >
-          <Share className="size-6" />
+          <Icon icon="fa-solid fa-share-from-square" className="size-6" />
           <span className="sr-only">
             {copied ? "Link copied" : "Copy recipe link"}
           </span>
@@ -32,7 +32,7 @@ export function RecipeActions() {
           className="text-white"
           onClick={() => window.print()}
         >
-          <Printer className="size-6" />
+          <Icon icon="fa-solid fa-print" className="size-6" />
           <span className="sr-only">Print recipe</span>
         </button>
       </div>

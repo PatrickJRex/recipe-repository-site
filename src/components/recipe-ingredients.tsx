@@ -1,7 +1,7 @@
 "use client";
 
-import { Circle, CircleCheck } from "lucide-react";
 import { useState } from "react";
+import { Icon } from "@/components/icon";
 import type { Ingredient } from "@/lib/recipe-schema";
 
 export function RecipeIngredients({
@@ -29,14 +29,13 @@ export function RecipeIngredients({
                   }))
                 }
               />
-              {isChecked ? (
-                <CircleCheck
-                  className="size-3 shrink-0 text-rex"
-                  aria-hidden
-                />
-              ) : (
-                <Circle className="size-3 shrink-0 text-rex" aria-hidden />
-              )}
+              <Icon
+                icon={
+                  isChecked ? "fa-solid fa-circle-check" : "fa-regular fa-circle"
+                }
+                className="size-3 shrink-0 text-rex"
+                aria-hidden
+              />
               <span className="font-recipe text-base text-black">
                 <strong className="font-bold">{ingredient.quantity}</strong>{" "}
                 {ingredient.item}

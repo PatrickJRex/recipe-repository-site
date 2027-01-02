@@ -1,4 +1,4 @@
-import { TriangleAlert } from "lucide-react";
+import { Icon } from "@/components/icon";
 
 export function RecipeProblems({
   file,
@@ -13,7 +13,11 @@ export function RecipeProblems({
       className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-sm"
     >
       <p className="flex items-center gap-2 font-medium text-destructive">
-        <TriangleAlert className="size-4 shrink-0" aria-hidden />
+        <Icon
+          icon="fa-solid fa-triangle-exclamation"
+          className="size-4 shrink-0"
+          aria-hidden
+        />
         This recipe file has a problem
       </p>
       <p className="mt-2 text-muted-foreground">

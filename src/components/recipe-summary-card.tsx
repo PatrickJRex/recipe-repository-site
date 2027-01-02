@@ -1,5 +1,5 @@
-import { Clock, Heart } from "lucide-react";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { RecipeProblems } from "@/components/recipe-problems";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -31,8 +31,9 @@ export function RecipeSummaryCard({ recipe }: { recipe: RecipeSummary }) {
             )}
           </h2>
           {recipe.ok && recipe.favorite && (
-            <Heart
-              className="mt-1 size-4 shrink-0 fill-primary text-primary"
+            <Icon
+              icon="fa-solid fa-heart"
+              className="mt-1 size-4 shrink-0 text-primary"
               aria-label="Favorite"
               role="img"
             />
@@ -63,7 +64,7 @@ function CatalogLine({ recipe }: { recipe: ValidSummary }) {
     <div className="flex flex-wrap items-center gap-1.5">
       {recipe.totalTime && (
         <span className="mr-1 flex items-center gap-1 text-xs font-medium">
-          <Clock className="size-3.5" aria-hidden />
+          <Icon icon="fa-solid fa-clock" className="size-3.5" aria-hidden />
           <span className="sr-only">Total time</span>
           {recipe.totalTime}
         </span>

@@ -1,9 +1,9 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Icon } from "@/components/icon";
 import { titleFromSlug } from "@/lib/slug";
 
 type Filter = {
@@ -52,7 +52,11 @@ export function SiteNav({ filters }: { filters: Filter[] }) {
               className="relative flex items-center gap-2 py-1 pr-1"
             >
               <span>{filter.label}</span>
-              <ChevronDown className="size-2.5" aria-hidden />
+              <Icon
+                icon="fa-solid fa-chevron-down"
+                className="size-2.5"
+                aria-hidden
+              />
               <select
                 aria-label={filter.label}
                 className="absolute inset-0 cursor-pointer opacity-0"
@@ -76,7 +80,11 @@ export function SiteNav({ filters }: { filters: Filter[] }) {
             method="get"
             className="hidden h-8 w-[195px] items-center gap-2.5 rounded border border-[#1b0e0e33] bg-[#f0e3e366] px-4 sm:flex"
           >
-            <Search className="size-3 shrink-0" aria-hidden />
+            <Icon
+              icon="fa-solid fa-magnifying-glass"
+              className="size-3 shrink-0"
+              aria-hidden
+            />
             <input
               type="search"
               name="q"
